@@ -1,0 +1,1 @@
+# Installationsanleitung für PostgreSQL-Operator und Barman-Cloud-Plugin
