@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: db-test
+  namespace: openshift-gitops
+spec:
+  project: default
+
+  source:
+    repoURL: https://Non-Tfo-Accenture-XR-ASG@dev.azure.com/Non-Tfo-Accenture-XR-ASG/OpenShiftTest/_git/OpenShiftTest
+    targetRevision: master
+    path: apps/db-test
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: db-test
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

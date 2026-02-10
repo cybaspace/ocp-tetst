@@ -1,0 +1,19 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: db-test-db
+  namespace: db-test
+spec:
+  instances: 1
+
+  storage:
+    size: 1Gi
+
+  bootstrap:
+    initdb:
+      database: db-test
+      owner: db-test
+
+  postgresql:
+    parameters:
+      shared_buffers: "256MB"
